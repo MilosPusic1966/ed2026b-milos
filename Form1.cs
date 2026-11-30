@@ -23,8 +23,8 @@ namespace ed2026b_milos
         private void Form1_Load(object sender, EventArgs e)
         {
             podaci = new DataTable();
-            string CS= "Data Source=DESKTOP-6LPEK0P\\SQLEXPRESS; Initial Catalog=ed2026b;Integrated Security=True";
-            SqlConnection veza = new SqlConnection(CS);
+            
+            SqlConnection veza = konekcija.povezi();
             SqlDataAdapter adapter = new SqlDataAdapter("SELECT * FROM ucenik", veza);
             adapter.Fill(podaci);
             br_red = 0;
@@ -102,8 +102,23 @@ namespace ed2026b_milos
         private void btnAdd_Click(object sender, EventArgs e)
         {
             string naredba = "INSERT INTO ucenik VALUES('"+textBox2.Text+"','"+textBox3.Text+"','"+textBox4.Text+"','"+textBox5.Text+"','"+textBox6.Text+"','"+textBox7.Text+"','"+textBox8.Text+"')";
-            // "INSERT INTO ucenik VALUES ('"+Filip+"', '"Cupac"')"
+            SqlConnection veza = konekcija.povezi();
+            veza.Open();
+            SqlCommand komanda = new SqlCommand(naredba, veza);
+            komanda.ExecuteNonQuery();
+            veza.Close();
+            // pokupi podatke sa servera
 
+            SqlDataAdapter adapter = new SqlDataAdapter("SELECT * FROM ucenik", veza);
+            adapter.Fill(podaci);
+            
+            br_red = podaci.Rows.Count - 1;
+            prikaz();
+        }
+
+        private void btnDel_Click(object sender, EventArgs e)
+        {
+            // ovde smo stali
         }
     }
 }
