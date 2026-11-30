@@ -32,14 +32,28 @@ namespace ed2026b_milos
         }
         private void prikaz()
         {
-            textBox1.Text = podaci.Rows[br_red]["id"].ToString();
-            textBox2.Text = podaci.Rows[br_red]["ime"].ToString();
-            textBox3.Text = podaci.Rows[br_red]["prezime"].ToString();
-            textBox4.Text = podaci.Rows[br_red]["jmbg"].ToString();
-            textBox5.Text = podaci.Rows[br_red]["email"].ToString();
-            textBox6.Text = podaci.Rows[br_red]["pass"].ToString();
-            textBox7.Text = podaci.Rows[br_red]["adresa"].ToString();
-            textBox8.Text = podaci.Rows[br_red]["uloga"].ToString();
+            if (podaci.Rows.Count == 0)
+            {
+                textBox1.Text = "";
+                textBox2.Text = "";
+                textBox3.Text = "";
+                textBox4.Text = "";
+                textBox5.Text = "";
+                textBox6.Text = "";
+                textBox7.Text = "";
+                textBox8.Text = "";
+            }
+            else
+            {
+                textBox1.Text = podaci.Rows[br_red]["id"].ToString();
+                textBox2.Text = podaci.Rows[br_red]["ime"].ToString();
+                textBox3.Text = podaci.Rows[br_red]["prezime"].ToString();
+                textBox4.Text = podaci.Rows[br_red]["jmbg"].ToString();
+                textBox5.Text = podaci.Rows[br_red]["email"].ToString();
+                textBox6.Text = podaci.Rows[br_red]["pass"].ToString();
+                textBox7.Text = podaci.Rows[br_red]["adresa"].ToString();
+                textBox8.Text = podaci.Rows[br_red]["uloga"].ToString();
+            }
             if (br_red == 0)
             {
                 btnPrev.Enabled = false;
