@@ -57,18 +57,22 @@ namespace ed2026b_milos
             if (br_red == 0)
             {
                 btnPrev.Enabled = false;
+                btnFirst.Enabled = false;
             }
             else
             {
                 btnPrev.Enabled = true;
+                btnFirst.Enabled = true;
             }
             if (br_red == podaci.Rows.Count - 1)
             {
                 btnNext.Enabled = false;
+                btnLast.Enabled = false;
             }
             else
             {
                 btnNext.Enabled = true;
+                btnLast.Enabled = true;
             }
         }
         private void btnNext_Click(object sender, EventArgs e)
@@ -80,6 +84,18 @@ namespace ed2026b_milos
         private void btnPrev_Click(object sender, EventArgs e)
         {
             br_red--;
+            prikaz();
+        }
+
+        private void btnFirst_Click(object sender, EventArgs e)
+        {
+            br_red = 0;
+            prikaz();
+        }
+
+        private void btnLast_Click(object sender, EventArgs e)
+        {
+            br_red=podaci.Rows.Count - 1;
             prikaz();
         }
     }
