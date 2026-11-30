@@ -98,5 +98,12 @@ namespace ed2026b_milos
             br_red=podaci.Rows.Count - 1;
             prikaz();
         }
+
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            string naredba = "INSERT INTO ucenik VALUES('"+textBox2.Text+"','"+textBox3.Text+"','"+textBox4.Text+"','"+textBox5.Text+"','"+textBox6.Text+"','"+textBox7.Text+"','"+textBox8.Text+"')";
+            // "INSERT INTO ucenik VALUES ('"+Filip+"', '"Cupac"')"
+
+        }
     }
 }
