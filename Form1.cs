@@ -110,6 +110,7 @@ namespace ed2026b_milos
             // pokupi podatke sa servera
 
             SqlDataAdapter adapter = new SqlDataAdapter("SELECT * FROM ucenik", veza);
+            podaci.Clear();
             adapter.Fill(podaci);
             
             br_red = podaci.Rows.Count - 1;
@@ -119,6 +120,38 @@ namespace ed2026b_milos
         private void btnDel_Click(object sender, EventArgs e)
         {
             // ovde smo stali
+            string naredba = "DELETE FROM ucenik WHERE id="+textBox1.Text;
+            SqlConnection veza = konekcija.povezi();
+            veza.Open();
+            SqlCommand komanda = new SqlCommand(naredba, veza);
+            komanda.ExecuteNonQuery();
+            veza.Close();
+            // pokupi podatke sa servera
+
+            SqlDataAdapter adapter = new SqlDataAdapter("SELECT * FROM ucenik", veza);
+            podaci.Clear();
+            adapter.Fill(podaci);
+
+            if (br_red > podaci.Rows.Count - 1) 
+                br_red = podaci.Rows.Count - 1;
+            prikaz();
+        }
+
+        private void btnUpd_Click(object sender, EventArgs e)
+        {
+            string naredba = "UPDATE ucenik SET ime='"+textBox2.Text+"', prezime='"+textBox3.Text+"', jmbg='"+textBox4.Text+"', email='"+textBox5.Text+"', pass='"+textBox6.Text+"', adresa='"+textBox7.Text+"', uloga='"+textBox8.Text+"' WHERE id="+textBox1.Text;
+            SqlConnection veza = konekcija.povezi();
+            veza.Open();
+            SqlCommand komanda = new SqlCommand(naredba, veza);
+            komanda.ExecuteNonQuery();
+            veza.Close();
+            // pokupi podatke sa servera
+
+            SqlDataAdapter adapter = new SqlDataAdapter("SELECT * FROM ucenik", veza);
+            podaci.Clear();
+            adapter.Fill(podaci);
+            prikaz();
+
         }
     }
 }

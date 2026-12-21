@@ -179,6 +179,7 @@
             this.btnUpd.TabIndex = 15;
             this.btnUpd.Text = "Promeni";
             this.btnUpd.UseVisualStyleBackColor = true;
+            this.btnUpd.Click += new System.EventHandler(this.btnUpd_Click);
             // 
             // btnDel
             // 
